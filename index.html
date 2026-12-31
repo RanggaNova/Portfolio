@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <script>
+      try {
+        localStorage.removeItem('portfolio-theme');
+        var saved = localStorage.getItem('portfolio-theme-v2');
+        document.querySelector('meta[name="color-scheme"]').content =
+          saved === 'dark' ? 'dark' : 'light';
+      } catch {}
+    </script>
+    <title>Rangga Novalino Safitrah — UI/UX Designer &amp; Software Engineering</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta
+      name="description"
+      content="Portofolio Rangga Novalino Safitrah — UI/UX Designer &amp; Software Engineering. Kumpulan karya desain antarmuka, studi kasus aplikasi, dan pengembangan web."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Rangga Novalino Safitrah — UI/UX Designer &amp; Software Engineering" />
+    <meta
+      property="og:description"
+      content="Portofolio karya desain UI/UX dan Software Engineering oleh Rangga Novalino Safitrah."
+    />
+    <meta property="og:image" content="/og-cover.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Rangga Novalino Safitrah — UI/UX Designer &amp; Software Engineering" />
+    <meta
+      name="twitter:description"
+      content="Portofolio karya desain UI/UX dan Software Engineering oleh Rangga Novalino Safitrah."
+    />
+    <meta name="twitter:image" content="/og-cover.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

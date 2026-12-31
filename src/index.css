@@ -1,0 +1,216 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  /* Soft warm-stone architectural hierarchy (no harsh #ffffff) */
+  --bg: light-dark(#f6f6f3, #0c0d10);
+  --surface: light-dark(#edede8, #14161b);
+  --surface-hover: light-dark(#e5e5df, #1b1e25);
+  --bg-elevated: light-dark(#f9f9f7, #191c22);
+  --bg-subtle: light-dark(#e4e4de, #1f232b);
+
+  --fg: light-dark(#161614, #f2f2ee);
+  --fg-secondary: light-dark(#52514b, #a1a4ad);
+  --fg-muted: light-dark(#7a7870, #737782);
+
+  --border: light-dark(#e0dfd8, #242832);
+  --border-strong: light-dark(#cdccc3, #353946);
+
+  /* Signal emerald accent */
+  --accent: light-dark(#0f766e, #34d399);
+  --accent-bright: light-dark(#16a34a, #34d399);
+  --accent-soft: light-dark(#e6f4ef, rgba(52, 211, 153, 0.13));
+  --accent-border: light-dark(#b7e4d4, rgba(52, 211, 153, 0.28));
+
+  /* Inverted primary CTA / badge */
+  --badge-bg: light-dark(#161614, #f2f2ee);
+  --badge-fg: light-dark(#f6f6f3, #0c0d10);
+
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--bg);
+    color: var(--fg);
+  }
+
+  ::selection {
+    background-color: var(--accent-soft);
+    color: var(--accent);
+  }
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-mono-meta {
+  font-family: var(--font-mono);
+}
+
+/* Theme toggle icon visibility synced with color-scheme meta */
+.theme-toggle-btn .theme-option-light {
+  display: none;
+}
+
+.theme-toggle-btn .theme-option-dark {
+  display: inline-flex;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"])
+  .theme-toggle-btn
+  .theme-option-dark {
+  display: none;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"])
+  .theme-toggle-btn
+  .theme-option-light {
+  display: inline-flex;
+}
+
+/* Native <details> accordion styling & smooth intrinsic height animation */
+details.exp-item > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+details.exp-item > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.exp-item > summary .exp-chevron {
+  transition: transform 0.22s ease;
+}
+
+details.exp-item[open] > summary .exp-chevron {
+  transform: rotate(90deg);
+}
+
+details.exp-item::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+details.exp-item:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  details.exp-item::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.28s;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    transition-behavior: allow-discrete;
+  }
+}
+
+/* Native <dialog> modal scroll containment & backdrop */
+dialog:modal {
+  overscroll-behavior: contain;
+  background: transparent;
+  border: none;
+  padding: 0;
+  max-width: min(92vw, 440px);
+  max-height: 90dvh;
+  margin: auto;
+  overflow: visible;
+}
+
+dialog.screen-lightbox:modal {
+  max-width: min(94vw, 540px);
+  max-height: 94dvh;
+}
+
+dialog.screen-lightbox--desktop:modal {
+  max-width: min(94vw, 1180px);
+  max-height: 94dvh;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: color-mix(in srgb, #000000 62%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+/* Subtle availability pulse */
+@keyframes status-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.25);
+  }
+}
+
+.status-dot {
+  animation: status-pulse 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-dot {
+    animation: none;
+  }
+}
+
+/* Snappy split-second project preview transition */
+@keyframes showcase-in {
+  from {
+    opacity: 0.35;
+    transform: translateY(6px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.showcase-swap {
+  animation: showcase-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase-swap {
+    animation: none;
+  }
+}
